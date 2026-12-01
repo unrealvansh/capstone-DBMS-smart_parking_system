@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Welcome, {{ session.name }}</h4>
+
+{% if stats %}
+<div class="row g-3 mb-4">
+  {% for k, v in stats.items() %}
+  <div class="col-6 col-md-2"><div class="card p-3 text-center">
+    <div class="stat">{{ v }}</div><small class="text-muted">{{ k | replace('_', ' ') | title }}</small></div></div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="card p-3 mb-4">
+  <h5>Live availability <small class="text-muted">(view v_current_availability)</small></h5>
+  {{ table(availability) }}
+</div>
+
+{% if session.role == 'User' %}
+<div class="row g-4">
+  <div class="col-md-4"><div class="card p-3"><h5>My vehicles</h5>{{ table(vehicles) }}</div></div>
+  <div class="col-md-8"><div class="card p-3"><h5>Unpaid fines</h5>{{ table(fines, "No unpaid fines 🎉") }}</div></div>
+</div>
+<div class="card p-3 mt-4">
+  <h5>My reservations</h5>
+  {% if reservations %}
+  <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+    <thead class="table-light"><tr><th>#</th><th>Slot</th><th>Zone</th><th>Vehicle</th><th>Start</th><th>End</th><th>Status</th><th></th></tr></thead>
+    <tbody>{% for r in reservations %}<tr>
+      <td>{{ r.res_id }}</td><td>{{ r.slot_code }}</td><td>{{ r.zone_name }}</td><td>{{ r.reg_no }}</td>
+      <td>{{ r.start_time }}</td><td>{{ r.end_time }}</td><td>{{ r.status }}</td>
+      <td>{% if r.status == 'Active' %}<form method="post" action="{{ url_for('cancel', res_id=r.res_id) }}">
+        <button class="btn btn-outline-danger btn-sm">Cancel</button></form>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="text-muted mb-0">No reservations yet.</p>{% endif %}
+</div>
+{% else %}
+<div class="card p-3 mb-4"><h5>Vehicles inside now <small class="text-muted">(view v_currently_parked)</small></h5>{{ table(parked) }}</div>
+{% endif %}
+
+{% if audit %}
+<div class="card p-3"><h5>Recent audit log <small class="text-muted">(written by triggers)</small></h5>{{ table(audit) }}</div>
+{% endif %}
+{% endblock %}

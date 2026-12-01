@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Analytics</h4>
+  <form method="post"><button class="btn btn-outline-dark btn-sm">Run no-show check (cursor procedure)</button></form>
+</div>
+<div class="row g-4">
+  {% for title, rows in reports %}
+  <div class="col-md-6"><div class="card p-3 h-100"><h6>{{ title }}</h6>{{ table(rows) }}</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

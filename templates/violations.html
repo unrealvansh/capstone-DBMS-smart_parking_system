@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <h5>Unpaid fines <small class="text-muted">(view v_unpaid_violations · paid via sp_pay_violation)</small></h5>
+  {% if rows %}
+  <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+    <thead class="table-light"><tr><th>#</th><th>Vehicle</th><th>Owner</th><th>Type</th><th>Fine</th><th>When</th><th>Collect</th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td>{{ r.violation_id }}</td><td>{{ r.reg_no }}</td><td>{{ r.owner }}</td><td>{{ r.vtype_name }}</td>
+      <td>Rs.{{ r.fine_amount }}</td><td>{{ r.violation_time }}</td>
+      <td><form method="post" class="d-flex gap-1">
+        <input type="hidden" name="violation_id" value="{{ r.violation_id }}">
+        <select class="form-select form-select-sm" name="method" aria-label="Payment method"><option>UPI</option><option>Card</option><option>Cash</option></select>
+        <button class="btn btn-sm btn-success">Paid</button></form></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="text-muted mb-0">No unpaid fines.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 mb-4">
+  <div class="col-md-4"><div class="card p-3 h-100">
+    <h5>Vehicle entry</h5>
+    <form method="post"><input type="hidden" name="action" value="entry">
+      <label class="form-label" for="reg_in">Registration no.</label>
+      <input class="form-control mb-2" id="reg_in" name="reg_no" required placeholder="MH12AB1234">
+      <button class="btn btn-success w-100">Allow entry</button></form>
+    <small class="text-muted mt-2">Uses the vehicle's reservation, else allocates a walk-in slot. Blocked if unpaid fines &gt; Rs.1000.</small>
+  </div></div>
+  <div class="col-md-4"><div class="card p-3 h-100">
+    <h5>Vehicle exit</h5>
+    <form method="post"><input type="hidden" name="action" value="exit">
+      <label class="form-label" for="reg_out">Registration no.</label>
+      <input class="form-control mb-2" id="reg_out" name="reg_no" required>
+      <label class="form-label" for="method">Payment</label>
+      <select class="form-select mb-2" id="method" name="method">
+        <option>UPI</option><option>Card</option><option>Cash</option></select>
+      <button class="btn btn-primary w-100">Exit &amp; collect fee</button></form>
+  </div></div>
+  <div class="col-md-4"><div class="card p-3 h-100">
+    <h5>Report violation</h5>
+    <form method="post"><input type="hidden" name="action" value="violation">
+      <label class="form-label" for="reg_v">Registration no.</label>
+      <input class="form-control mb-2" id="reg_v" name="reg_no" required>
+      <label class="form-label" for="vtype_id">Type</label>
+      <select class="form-select mb-2" id="vtype_id" name="vtype_id">
+        {% for t in vtypes %}<option value="{{ t.vtype_id }}">{{ t.vtype_name }} (Rs.{{ t.fine_amount }})</option>{% endfor %}</select>
+      <label class="form-label" for="note">Note (stored in MongoDB)</label>
+      <input class="form-control mb-2" id="note" name="note">
+      <button class="btn btn-warning w-100">Record</button></form>
+  </div></div>
+</div>
+<div class="card p-3"><h5>Inside now</h5>{{ table(parked) }}</div>
+{% endblock %}

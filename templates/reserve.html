@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7"><div class="card p-4">
+  <h4>Book a parking slot</h4>
+  <p class="text-muted">Leave <em>Slot</em> empty and the system allocates a free slot in the zone
+    (<code>sp_allocate_slot</code>, <code>FOR UPDATE SKIP LOCKED</code>). Enter a slot code like <code>A-01</code>
+    to book that exact slot (<code>sp_reserve_slot</code>).</p>
+  <form method="post" class="row g-3">
+    <div class="col-md-6"><label class="form-label" for="vehicle_id">Vehicle</label>
+      <select class="form-select" id="vehicle_id" name="vehicle_id" required>
+        {% for v in vehicles %}<option value="{{ v.vehicle_id }}">{{ v.reg_no }} ({{ v.vehicle_type }})</option>{% endfor %}
+      </select></div>
+    <div class="col-md-6"><label class="form-label" for="zone_id">Zone</label>
+      <select class="form-select" id="zone_id" name="zone_id">
+        {% for z in zones %}<option value="{{ z.zone_id }}">{{ z.zone_name }} - Rs.{{ z.hourly_rate }}/h</option>{% endfor %}
+      </select></div>
+    <div class="col-md-4"><label class="form-label" for="date">Date</label>
+      <input class="form-control" type="date" id="date" name="date" value="{{ tomorrow }}" required></div>
+    <div class="col-md-3"><label class="form-label" for="time">Start</label>
+      <input class="form-control" type="time" id="time" name="time" value="10:00" required></div>
+    <div class="col-md-2"><label class="form-label" for="hours">Hours</label>
+      <input class="form-control" type="number" id="hours" name="hours" min="1" max="12" value="2" required></div>
+    <div class="col-md-3"><label class="form-label" for="slot_code">Slot (optional)</label>
+      <input class="form-control" id="slot_code" name="slot_code" placeholder="A-01"></div>
+    <div class="col-12"><button class="btn btn-dark">Reserve</button></div>
+  </form>
+</div></div></div>
+{% endblock %}
