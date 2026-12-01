@@ -1,7 +1,7 @@
 # Smart Parking Management & Allocation System
 
 **DBMS Capstone – Project 6** (Database Management Systems, ETCCMS304)
-**Student:** _your name_ · **Roll No:** _your roll no_
+**Student:** Vansh Singhal · **Roll No:** 2501010231 · **Submitted to:** Dr. Reenu Batra
 
 A campus parking system that manages users, vehicles, zones, slots, reservations, gate entry/exit, visitor passes, violations and payments. Its core job is **dynamic slot allocation that can never give the same slot to two people**, even when they ask at the same moment.
 
